@@ -32,8 +32,8 @@ This product was developed in MATLAB 9.12 (2023a)
  in the MATLAB Command Window. They run on every pull request on GitHub. Adding a test for your own function is
  welcome but not required.
 
- `tests/TestExamples.m` tries to run the scripts in the examples folder that begin with 'example'. They are not
- currently all runnable, so GitHub does not run them.
+ `tests/TestExamples.m` runs the scripts in the Examples folder that begin with 'example' (apart from ones that need
+ the user to click on a plot, which are listed in the test).
 
 ## Releases
 

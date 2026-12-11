@@ -2,7 +2,7 @@ classdef TestExamples < matlab.unittest.TestCase
     %Test_NonlinearShapeFunctions Runs the test cases for the 
     
     properties (TestParameter)
-        %List of files in ../examples/ that start with "example"
+        %List of files in ../Examples/ that start with "example"
         ExampleBasedTest = getExampleScripts;
     end
     
@@ -35,7 +35,7 @@ function example_files = getExampleScripts
 %the example scripts in the '\tbx\AwiWttToolbox\workflow' folder.
 
 tbx_path    = fileparts(fileparts(mfilename('fullpath')));
-example_loc = fullfile(tbx_path, 'examples');
+example_loc = fullfile(tbx_path, 'Examples'); % the folder name is case sensitive on Linux and macOS
 
 %What is in the folder?
 contents = dir(example_loc);
@@ -49,6 +49,10 @@ contents = contents(ismember(ext, '.m'));
 
 %Only retain files that begin with 'example'
 contents      = contents(startsWith({contents.name}, 'example'));
+
+%Examples that wait for the user (e.g. to click on a plot) cannot be run unattended
+interactive   = {'example_1_ERA_demo.m'};
+contents      = contents(~ismember({contents.name}, interactive));
 example_files = fullfile(example_loc, {contents.name});
 
 end

@@ -8,6 +8,7 @@ and this project adheres to [Explicit Versioning](https://github.com/exadra37-ve
 ## [Unreleased]
 ### Added
  - tests/DcrgTest.m: quick checks of the `dcrg` namespace against known answers
+ - `SI.mm`, the factor from metres to millimetres
  - GitHub workflows to run the tests, bump the version (and open a pull request) and tag a release when `version.txt` changes
 ### Changed
  - The package name (`matlab-utilities`) is the second line of `version.txt`, for pim
@@ -15,3 +16,5 @@ and this project adheres to [Explicit Versioning](https://github.com/exadra37-ve
 ### Removed
 ### Fixed
  - `dcrg.rotx`, `dcrg.roty` and `dcrg.rotz` returned a 90 degree rotation for an angle of exactly `pi`
+ - Code and examples still called the old `farg` namespace (`dcrg.era`, `dcrg.struct.concat`, `fh.wt.wg_interp`, examples 1 and 2), and example 3 called `linspecer` without its namespace
+ - `tests/TestExamples.m` looked for a folder called `examples`, which does not exist on case sensitive systems

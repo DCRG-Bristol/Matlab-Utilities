@@ -23,7 +23,7 @@ permissions:
 env:
   PIM_REF: v3.0.0        # release of DCRG-Bristol/pim used to install the package and its requirements
   TEST_FOLDER: tests     # folder containing the tests
-  SKIP_TESTS: TestExamples  # tests whose name starts with this are skipped (the example scripts are not currently runnable); empty to run all
+  SKIP_TESTS:            # tests whose name starts with this are skipped (empty to run all)
 
 jobs:
   test:

@@ -1,12 +1,12 @@
 % this example will show case the structured array filtering abilities with
-% the function farg.struct.filter
+% the function dcrg.struct.filter
 
 % first load the MetaData structure - this is a structured array of some of
 % the WT tests I conducted as part of my PhD. Please have a look through
 % the MetaData object to familerise yourself with it.
 load(fullfile('data','MetaData.mat'),'MetaData')
 
-%using 'farg.struct.filter' we will select runs:
+%using 'dcrg.struct.filter' we will select runs:
 % - With a massConfig 'servo_fwt'
 % - At an AoA of either 5.5 or 7 degrees
 % - With a runtype of either 'Steady' or 'StepInput' 
@@ -22,7 +22,7 @@ filt{4} = {'TabAngle',@(x)abs(x)>15};
 % such it is easy to see how extensible this method can be...
 
 %filter the array
-filtedMeta = farg.struct.filter(MetaData,filt);
+filtedMeta = dcrg.struct.filter(MetaData,filt);
 
 %by inspecting filteredMeta Data you can see hwo the filters have been
 %applied.

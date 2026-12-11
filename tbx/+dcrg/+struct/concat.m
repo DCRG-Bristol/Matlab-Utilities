@@ -18,7 +18,7 @@ for i = 1:length(S2)
     end
 end
 for i = 1:length(varargin)
-    S1 = farg.struct.concat(S1,varargin{i});
+    S1 = dcrg.struct.concat(S1,varargin{i});
 end
 
 end

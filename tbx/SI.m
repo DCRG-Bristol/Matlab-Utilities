@@ -9,6 +9,7 @@ classdef SI
         Nmile = 0.000539957;
         mile = 0.000621371;
         km = 1e-3;
+        mm = 1e3;
     end
     %pressure
     properties(Constant)

@@ -8,18 +8,18 @@ function [fSelected,dSelected,mSelected] = runERACorrel(yi,samplingRate,fmax,alp
 %% prep
 dt = 1/samplingRate;
 %% filter signal
-%y = lowpass(yi,fmax,samplingRate);%% farg.signal.filterSignal(yi,dt,fmax);
+%y = lowpass(yi,fmax,samplingRate);%% dcrg.sig.filterSignal(yi,dt,fmax);
 y = yi;
 outputs = size(y,2);
 %% FFT
-[fs,ys,df] = farg.signal.psd(y,samplingRate);
-%[~,ys,df] = farg.era.chirp_dst(y,samplingRate,0,fmax);
+[fs,ys,df] = dcrg.sig.psd(y,samplingRate);
+%[~,ys,df] = dcrg.era.chirp_dst(y,samplingRate,0,fmax);
 %% prep ERA-DC
-[y,~] = farg.era.genCorrelSignal(y,dt,nCorrel);
-[H0,H1] = farg.era.genHankelMat(y,alpha);
+[y,~] = dcrg.era.genCorrelSignal(y,dt,nCorrel);
+[H0,H1] = dcrg.era.genHankelMat(y,alpha);
 [P,D,Q] = svd(H0,'econ'); % SVD of H0 matrix  (using the "skinny" version)
 f = figure(10);
-farg.era.plotSVD(D,f); % plot SVD
+dcrg.era.plotSVD(D,f); % plot SVD
 
-[fSelected,dSelected,mSelected] = farg.era.solveERA(H1,P,D,Q,dt,df,ys,fmax,outputs);
+[fSelected,dSelected,mSelected] = dcrg.era.solveERA(H1,P,D,Q,dt,df,ys,fmax,outputs);
 end

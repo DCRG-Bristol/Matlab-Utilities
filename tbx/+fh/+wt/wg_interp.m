@@ -19,7 +19,7 @@ vals = {};
 for v_i = 1:length(Vs)
     ps = zeros(4,3);
     for a_i = 1:length(Amps)
-        tmp = farg.struct.filter(gust_data,{{'V',Vs(v_i)},{'Amp',Amps(a_i)},{'F',@(x)x>2}});
+        tmp = dcrg.struct.filter(gust_data,{{'V',Vs(v_i)},{'Amp',Amps(a_i)},{'F',@(x)x>2}});
         ps(a_i,:) = polyfit([tmp.F],[tmp.w],2);
     end
     vals{v_i} = ps;

@@ -112,6 +112,14 @@ classdef DcrgTest < matlab.unittest.TestCase
             testCase.verifyEqual(Xsub,X(:,idx));
             testCase.verifyEqual(rank(Xsub),rank(X));
         end
+        function ConcatStructuresWithDifferentFields(testCase)
+            S = dcrg.struct.concat(struct('a',1),struct('b',2),struct('a',3));
+            testCase.verifySize(S,[1 3]);
+            testCase.verifyEqual(S(3).a,3);
+            testCase.verifyEqual(S(2).b,2);
+            testCase.verifyEmpty(S(1).b); % fields a structure did not have are left blank
+            testCase.verifyEmpty(S(2).a);
+        end
         function MergeStructures(testCase)
             s = dcrg.struct.merge(struct('a',1,'b',2),struct('b',5,'c',7));
             testCase.verifyEqual(s,struct('a',1,'b',5,'c',7));

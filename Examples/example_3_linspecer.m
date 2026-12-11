@@ -24,7 +24,7 @@ y4 = cos(1*x).*exp(-1.2*x);
 % you can choose between many differnt 2nd parameters for desired
 % colorspaces
 
-co = linspecer(4,'colorblind');
+co = fh.colors.linspecer(4,'colorblind');
 % co = linspecer(5,'gray');
 % co = linspecer(5,'green');
 % co = linspecer(5,'red');
