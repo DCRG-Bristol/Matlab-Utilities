@@ -7,7 +7,11 @@ and this project adheres to [Explicit Versioning](https://github.com/exadra37-ve
 
 ## [Unreleased]
 ### Added
+ - tests/DcrgTest.m: quick checks of the `dcrg` namespace against known answers
+ - GitHub workflows to run the tests, bump the version (and open a pull request) and tag a release when `version.txt` changes
 ### Changed
+ - The package name (`matlab-utilities`) is the second line of `version.txt`, for pim
 ### Deprecated
 ### Removed
 ### Fixed
+ - `dcrg.rotx`, `dcrg.roty` and `dcrg.rotz` returned a 90 degree rotation for an angle of exactly `pi`
