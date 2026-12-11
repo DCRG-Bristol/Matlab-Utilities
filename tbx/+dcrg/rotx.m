@@ -5,7 +5,7 @@ if isscalar(angle)
     if angle == 0
         mat = eye(3);
         return;
-    elseif angle == pi || angle == -3*pi/2
+    elseif angle == pi/2 || angle == -3*pi/2
         c = 0;
         s = 1;
     elseif angle == -pi/2 || angle == 3*pi/2

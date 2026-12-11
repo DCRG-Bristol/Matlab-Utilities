@@ -43,19 +43,19 @@ switch(SW)
     case(1)
         % ERA
         alpha = 80; % Hankel Matrix Num of Rows Multiplier
-        [fSelected,dSelected] = farg.era.runERA(y',samplingRate,fmax,alpha);
+        [fSelected,dSelected] = dcrg.era.runERA(y',samplingRate,fmax,alpha);
     case(2)
         % ERA-DC
         alpha = 30; % Hankel Matrix Num of Rows Multiplier
         tau = 30; % number of sample lag
         xi = 4;
         zeta = 8;
-        [fSelected,dSelected] = farg.era.runERADC(y',samplingRate,fmax,alpha,tau,xi,zeta);
+        [fSelected,dSelected] = dcrg.era.runERADC(y',samplingRate,fmax,alpha,tau,xi,zeta);
     case(3)
         % ERA using correlated input
         nCorrel = 200; % Number of correlations
         alpha = 50; % Hankel Matrix Num of Rows Multiplier
-        [fSelected,dSelected] = farg.era.runERACorrel(y',samplingRate,fmax,alpha,nCorrel);
+        [fSelected,dSelected] = dcrg.era.runERACorrel(y',samplingRate,fmax,alpha,nCorrel);
 end
 %% Print results
 fprintf('Input Freq(Hz) Input Damping(%%) ERA Freq(Hz) ERA Damping(%%)\n')

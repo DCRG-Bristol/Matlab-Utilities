@@ -16,21 +16,30 @@ I'm not sure what this repository will turn into, and as such I've tried to make
 
 ## Getting Started
 
-- Either clone or download the repository
-- add the folder tbx to the path or instal with package Installer for matlab (pim)
-    - pim install ads -u <INSTALL_DIR> --local -e --force
-    - pim install dcrg-Bristol/Matlab-Utilities
+- Install with [pim](https://github.com/DCRG-Bristol/pim), the package installer for MATLAB:
+    - `pim install -u https://github.com/DCRG-Bristol/matlab-utilities.git`
+    - or, to work on a local clone: `pim install -u <path/to/matlab-utilities>`
+    - other packages can depend on it by adding `DCRG-Bristol/matlab-utilities` to their `requirements.txt`
+- Or clone / download the repository and add the folder `tbx` to the path.
 
 ### Prerequisites
 
 This product was developed in MATLAB 9.12 (2023a)
 
 ## Running Tests
- A basic testing framwork is supplied in this template to run all of the scripts
- located in the examples folder that begin with 'example'
+ `tests/DcrgTest.m` has a few quick checks of the shared `dcrg` functions against known answers (rotation
+ matrices, geometry helpers, the standard atmosphere, ...). With `tbx` on the path, type `runtests('tests/DcrgTest.m')`
+ in the MATLAB Command Window. They run on every pull request on GitHub. Adding a test for your own function is
+ welcome but not required.
 
- To run the tests, first ensure 'addsandbox' has been run then, type `runtests('TestExamples')` 
- in the MATLAB Command Prompt and press `<Enter>`.
+ `tests/TestExamples.m` runs the scripts in the Examples folder that begin with 'example' (apart from ones that need
+ the user to click on a plot, which are listed in the test).
+
+## Releases
+
+ The package name (used by pim) is on line 2 of `version.txt` and the version is on line 1. To release, run the
+ 'Increment Version' workflow from the Actions tab on your branch: it bumps the version and opens a pull request,
+ and merging that pull request tags the release.
 
 ## Versioning
 

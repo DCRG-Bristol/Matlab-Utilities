@@ -1,0 +1,93 @@
+name: Tag and Release
+
+# Whenever version.txt changes on main (merged PR or direct push), tag vX.Y.Z and create a GitHub release.
+# Does nothing if that tag already exists.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'version.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tag-and-release
+  cancel-in-progress: false
+
+jobs:
+  # run the tests on the commit being released; the release notes say what they ran on
+  test:
+    uses: ./.github/workflows/ci.yml
+    secrets: inherit
+
+  tag-and-release:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Configure Git author
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Get version from version.txt
+        id: get_version
+        run: |
+          # the version is the first line of version.txt (the second line is the package name for pim)
+          VERSION=$(head -n 1 version.txt | tr -d '\r\n ')
+          if [[ ! $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid version on line 1 of version.txt: '$VERSION' (expected X.Y.Z)" >&2
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Check if tag already exists
+        id: check_tag
+        env:
+          TAG: ${{ steps.get_version.outputs.tag }}
+        run: |
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Tag $TAG already exists"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "Tag $TAG does not exist"
+          fi
+
+      - name: Create tag
+        if: steps.check_tag.outputs.exists == 'false'
+        env:
+          TAG: ${{ steps.get_version.outputs.tag }}
+        run: |
+          git tag -a "$TAG" -m "Release $TAG"
+          git push origin "$TAG"
+
+      - name: Write release notes header
+        if: steps.check_tag.outputs.exists == 'false'
+        env:
+          TESTED_ON: ${{ needs.test.outputs.tested_on }}
+        run: |
+          printf '**Tested with** %s.\n' "$TESTED_ON" > release-header.md
+
+      - name: Create GitHub Release
+        if: steps.check_tag.outputs.exists == 'false'
+        uses: softprops/action-gh-release@v2
+        with:
+          body_path: release-header.md
+          tag_name: ${{ steps.get_version.outputs.tag }}
+          name: ${{ steps.get_version.outputs.tag }}
+          generate_release_notes: true
+
+      - name: Skip - tag already exists
+        if: steps.check_tag.outputs.exists == 'true'
+        run: echo "::warning::Tag ${{ steps.get_version.outputs.tag }} already exists. Skipping tag and release creation."
